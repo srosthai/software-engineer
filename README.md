@@ -11,7 +11,7 @@ Turn your AI coding tool into a software engineering team. This skill sets up 11
 npx skills add srosthai/software-engineer -g
 ```
 
-`-g` installs the skill for all your projects. To choose the tool yourself, add `-a opencode`, `-a claude-code`, `-a codex` or `-a cursor`.
+`-g` installs the skill for all your projects. To choose the tool yourself, add `-a opencode`, `-a claude-code` or `-a codex`.
 
 <details>
 <summary>Install without the CLI</summary>
@@ -20,7 +20,7 @@ Copy the [`skills/software-engineer`](skills/software-engineer) folder to one of
 
 - **OpenCode:** `~/.config/opencode/skills/`
 - **Claude Code:** `~/.claude/skills/`
-- **Codex and Cursor:** `~/.agents/skills/`
+- **Codex:** `~/.agents/skills/`
 
 </details>
 
