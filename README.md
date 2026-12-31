@@ -1,6 +1,6 @@
 # Software Engineer
 
-[![skills.sh](https://skills.sh/b/srosthai/software-engineer)](https://skills.sh/srosthai/software-engineer)
+[![Install with the skills CLI](https://img.shields.io/badge/skills.sh-npx%20skills%20add-black)](#install)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Turn your AI coding tool into a software engineering team. This skill sets up 11 role agents and one set of engineering rules. Your main agent becomes the team lead: it picks the roles, delegates the work and checks the results.
