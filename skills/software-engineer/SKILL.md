@@ -5,7 +5,7 @@ license: MIT
 compatibility: Built for OpenCode V2, Claude Code, Codex and Cursor. Codex setup needs Python 3. Other tools need support for global instructions, and for custom agents to get the full team. Internet access is recommended, to confirm current docs.
 metadata:
   author: srosthai
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Software engineer: agent team setup
