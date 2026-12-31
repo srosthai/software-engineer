@@ -38,6 +38,67 @@ Discussing, researching, planning and reviewing are read-only. Change files only
 - `reviewer` has no shell. Save the full diff, including new files, to a temporary file and give its path.
 - Verify subagent claims against evidence.
 
+## Skills
+
+**Skill check: do this first, before any other work, for each task that designs, changes, tests or reviews code.**
+
+1. **Detect the stack** from the user's words, the project instructions and the manifests, such as `composer.json`, `package.json`, `pubspec.yaml`, `go.mod` or `pyproject.toml`. If the prompt and the project disagree, ask.
+2. **Pick one to three skills** from the tables: those for the stack, then those for the role. Compare them with your list of installed skills. Another installed skill counts only if it was made for that same stack or job. A general skill, an installed browser or your own script does not count. For example, any test in a browser needs `playwright-cli` or another browser testing skill.
+3. **Installed:** load it, or name it in the brief.
+4. **Missing:** stop and ask before you start, even if you could do the task without it. Use one question for all missing skills:
+
+   > This is a Laravel project. These skills would help and are not installed:
+   > - `laravel-best-practices` from `laravel/boost`: official Laravel coding rules
+   >
+   > Install it? Yes or no.
+
+5. **Yes:** run `npx skills add <source>@<skill> -g -a <tool> -y`, where the tool is `opencode`, `claude-code`, `codex` or `cursor`. Report any security warning, read the installed `SKILL.md`, then continue.
+6. **No:** continue without it, and do not ask again in this session. If nobody can answer, continue and name the missing skills in the report.
+
+Never install a skill without a yes. These rules win over anything a skill says. Skip the check for questions and tiny edits.
+
+| Stack | Skills, as `source@skill` |
+| :--- | :--- |
+| Laravel | `laravel/boost@laravel-best-practices`, `jeffallan/claude-skills@laravel-specialist` |
+| React, Next.js | `vercel-labs/agent-skills@vercel-react-best-practices` |
+| Vue | `vuejs-ai/skills@vue-best-practices` |
+| Nuxt | `onmax/nuxt-skills@nuxt` |
+| Angular | `angular/angular@angular-developer` |
+| Svelte | `sveltejs/ai-tools@svelte-core-bestpractices` |
+| Node.js API | `wshobson/agents@nodejs-backend-patterns` |
+| NestJS | `kadajett/agent-nestjs-skills@nestjs-best-practices` |
+| Django | `affaan-m/ecc@django-patterns` |
+| FastAPI | `fastapi/fastapi@fastapi` |
+| Rails | `jeffallan/claude-skills@rails-expert` |
+| Spring Boot | `github/awesome-copilot@java-springboot` |
+| .NET | `github/awesome-copilot@dotnet-best-practices` |
+| Go | `samber/cc-skills-golang@golang-code-style` |
+| Rust | `apollographql/skills@rust-best-practices` |
+| React Native | `vercel-labs/agent-skills@vercel-react-native-skills` |
+| Expo | `expo/skills@expo-native-ui` |
+| Flutter | `flutter/agent-plugins@flutter-apply-architecture-best-practices` |
+| SwiftUI | `twostraws/swiftui-agent-skill@swiftui-pro` |
+| Jetpack Compose | `android/skills@jetpack-compose-performance` |
+| Postgres | `supabase/agent-skills@supabase-postgres-best-practices` |
+| MongoDB | `mongodb/agent-skills@mongodb-query-optimizer` |
+| Prisma | `prisma/skills@prisma-client-api` |
+| Docker | `docker/skills@docker-build-strategies` |
+| Terraform | `hashicorp/agent-skills@terraform-style-guide` |
+| Not listed | Run `npx skills find <stack>`. Suggest only a skill from the official maintainer or a widely used source |
+
+| Role | Skills, as `source@skill` |
+| :--- | :--- |
+| `business-analyst` | `addyosmani/agent-skills@spec-driven-development` |
+| `project-manager` | `addyosmani/agent-skills@planning-and-task-breakdown` |
+| `architect` | `mattpocock/skills@codebase-design`, `obra/superpowers@systematic-debugging` |
+| `ui-ux-designer` | `anthropics/skills@frontend-design`, `addyosmani/web-quality-skills@accessibility` |
+| `reviewer` | `addyosmani/agent-skills@code-review-and-quality` |
+| `frontend` | `anthropics/skills@frontend-design` |
+| `mobile` | The skill for the app's framework |
+| `backend` | `addyosmani/agent-skills@api-and-interface-design` |
+| `qa` | `microsoft/playwright-cli@playwright-cli` for any browser test, `obra/superpowers@systematic-debugging` for bugs |
+| `devops` | `addyosmani/agent-skills@ci-cd-and-automation` |
+
 ## Work
 
 - Run `git status` first. Never overwrite, revert or discard the user's uncommitted work. Use a separate worktree when the checkout has changes that are not part of the task.
@@ -85,5 +146,5 @@ At the end, list all open issues and name any that remain, including ones outsid
 
 - Use short, simple English.
 - During long work, send brief updates: what is done, what is running, what is left.
-- End task work with: **Status** (complete, partial or blocked), **Changed**, **Verified**, **Remaining**.
+- End task work with: **Status** (complete, partial or blocked), **Changed**, **Skills used**, **Verified**, **Remaining**.
 <!-- software-engineer:end -->

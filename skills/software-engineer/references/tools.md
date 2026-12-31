@@ -1,18 +1,19 @@
 # Tool reference
 
-Checked against OpenCode 2.4.6 and Claude Code 2.1.358. Tools change, so confirm with the linked docs before writing.
+Checked against OpenCode 2.4.6, Claude Code 2.1.358 and Codex CLI 0.175.0. The Cursor section comes from its docs and is not tested yet. Tools change, so confirm with the linked docs before writing.
 
 ## Shared agent format
 
-The bundled agents carry the fields of both tools. Each tool ignores the fields it does not know:
+The bundled agents carry the fields of OpenCode, Claude Code and Cursor. Each tool ignores the fields it does not know. Codex needs a conversion, shown in its section.
 
 | Field | Read by |
 | :--- | :--- |
-| `name`, `description` | Both |
+| `name`, `description` | All |
 | `tools` | Claude Code. OpenCode V2 ignores it when `permissions` is present, and logs a harmless warning |
 | `mode`, `permissions` | OpenCode V2 |
+| `readonly` | Cursor |
 
-Keep both sets, so the same file works if the user switches tools.
+Keep all fields, so the same file works if the user switches tools.
 
 ## OpenCode (V2)
 
@@ -54,6 +55,61 @@ If `CLAUDE_CONFIG_DIR` is set, use it instead of `~/.claude`.
 - **Secrets:** `tools` cannot block single files. The rule against opening secrets is an instruction only. For enforcement, offer `permissions.deny` rules in `settings.json`.
 
 Validate with `claude plugin validate <agents folder>`. It finds frontmatter that does not parse, but not a missing `name`, so check that too. New agents normally load within seconds. Restart if they do not appear.
+
+## Codex
+
+Docs: <https://developers.openai.com/codex/subagents>, <https://learn.chatgpt.com/docs/agent-configuration/agents-md>
+
+| Item | Location |
+| :--- | :--- |
+| Global instructions | `~/.codex/AGENTS.md` |
+| Global agents | `~/.codex/agents/<name>.toml` |
+| Project instructions | `AGENTS.md` in the project root |
+
+If `CODEX_HOME` is set, use it instead of `~/.codex`.
+
+- **Format:** one TOML file per agent, with `name`, `description` and `developer_instructions`. Convert the bundled files with Python 3 and do not rewrite the text by hand. Write to a temporary folder first, then copy the approved files:
+
+  ```bash
+  python3 - <skill folder>/assets/agents <temporary folder> <<'PY'
+  import json, pathlib, sys
+  src, out = map(pathlib.Path, sys.argv[1:])
+  out.mkdir(parents=True, exist_ok=True)
+  for f in sorted(src.glob("*.md")):
+      _, head, body = f.read_text(encoding="utf-8").split("---\n", 2)
+      meta = dict(l.split(": ", 1) for l in head.splitlines() if l.startswith(("name: ", "description: ")))
+      assert "'''" not in body, f
+      (out / f"{f.stem}.toml").write_text(
+          f"name = {json.dumps(meta['name'])}\ndescription = {json.dumps(meta['description'])}\n"
+          f"developer_instructions = '''\n{body.strip()}\n'''\n", encoding="utf-8")
+  PY
+  ```
+
+- **Read-only is not enforced:** agents inherit the main session's sandbox and approvals. The 6 read-only agents are told not to edit, but nothing blocks them. Tell the user this in the proposal and in the report. To enforce it, run the main session in a read-only sandbox for that work.
+- **Project agents need trust:** files in a project's `.codex/agents/` load only when the project is trusted in the Codex config. Global agents do not need this.
+- **Silent fallback:** if the custom agents are not loaded, Codex can start a generic agent and only name its task `explore`. The answer may look right. In the team test, confirm that `spawn_agent` was called with `agent_type` set to `explore`.
+- **Override file:** if `~/.codex/AGENTS.override.md` exists and is not empty, Codex ignores the global `AGENTS.md`. Report it.
+- **Size limit:** by default, Codex stops adding project instruction files at 32 KiB in total.
+
+Validate with `codex debug prompt-input "hi"`, which prints what the model sees, including the available agents. Do not rely on asking the model for the list, because it can leave names out. Then start a new session to use the agents.
+
+## Cursor
+
+Docs: <https://cursor.com/docs/subagents>, <https://cursor.com/docs/rules>. They may open under the name Grok Build.
+
+| Item | Location |
+| :--- | :--- |
+| Global instructions | No documented file. User Rules, in **Customize > Rules** |
+| Global agents | `~/.cursor/agents/<name>.md` |
+| Project agents | `.cursor/agents/<name>.md` |
+| Project instructions | `AGENTS.md` in the project root |
+
+- **Global rules:** you cannot install them as a file. Give the user the text of `assets/global-instructions.md` to paste into User Rules, or offer to add it to the project's `AGENTS.md`.
+- **CLI:** `cursor-agent` and hosted Cloud Agents do not read global agents. For those, offer to put the agents in the project's `.cursor/agents/`.
+- **Read-only:** `readonly: true` blocks file edits and shell commands that change state. Other shell commands still work.
+- **Duplicates:** Cursor also reads `.claude/agents/`. For the same name, `.cursor/` wins.
+
+Validate by asking a new session which custom subagents are available.
 
 ## Other tools
 

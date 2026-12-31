@@ -5,6 +5,7 @@
 ## Facts
 
 - **Stack:** <languages, frameworks and versions, from manifests>
+- **Skills for this stack:** <matching skills from the global instructions, installed or not>
 - **Package manager:** <from the lockfile>
 - **Layout:** <main folders and what each one holds>
 - **Target branch:** <only if CI, docs or the remote's default branch show it>
