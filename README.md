@@ -127,8 +127,6 @@ These skills belong to their own authors and are not part of this repo. Check th
 | OpenCode V2 | Full. Loading of all 11 agents tested on 2.4.6 |
 | Claude Code | Full. Loading of all 11 agents tested on 2.1.358 |
 | Codex | Loading of all 11 agents tested on CLI 0.175.0, but not a full run. Read-only roles are instructions only, not enforced. Setup needs Python 3 |
-| Cursor | Not tested yet, written from its docs. Global rules must be pasted into User Rules, and the CLI needs the agents inside the project |
-| Others | Not tested. The skill follows the tool's own docs, and installs only the rules if the tool has no custom agents |
 
 ## Safety
 
