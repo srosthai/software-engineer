@@ -1,6 +1,11 @@
 ---
 name: software-engineer
 description: Sets up a software engineering agent team in OpenCode, Claude Code or a similar coding tool. Creates one global instructions file, 11 role agents (business analyst, project manager, architect, UI/UX designer, reviewer, explore, frontend, mobile, backend, QA, DevOps) and a short AGENTS.md for the current project. Use when the user wants to set up, install, update or repair an agent team, engineering subagents, role agents or global engineering rules. Not for ordinary coding tasks.
+license: MIT
+compatibility: Built for OpenCode V2 and Claude Code. Other tools need support for global instructions, and for custom agents to get the full team. Internet access is recommended, to confirm current docs.
+metadata:
+  author: srosthai
+  version: "1.0.0"
 ---
 
 # Software engineer: agent team setup
